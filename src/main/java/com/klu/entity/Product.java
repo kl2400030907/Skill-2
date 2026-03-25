@@ -1,71 +1,51 @@
 package com.klu.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
-// pid, pname, pcost
 @Entity
 @Table(name = "product")
 public class Product {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
-	@Column(name = "name", nullable = false, length = 120)
-	private String pname;
-	@Column(name = "cost", nullable = false)
-	private double pcost;
-	private int quantity;
-	
-	public int getQuantity() {
-		return quantity;
-	}
 
-	public void setQuantity(int quantity) {
-		this.quantity = quantity;
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // you can try AUTO, SEQUENCE
+    private int id;
 
-	public Product() {
-		// TODO Auto-generated constructor stub
-	}
+    @Column(nullable = false)
+    private String name;
 
-	public Product(String pname, double pcost) {
-		super();
-		this.pname = pname;
-		this.pcost = pcost;
-	}
+    private String description;
 
-	@Override
-	public String toString() {
-		return "Product [id=" + id + ", pname=" + pname + ", pcost=" + pcost + "]";
-	}
+    private double price;
 
-	public int getId() {
-		return id;
-	}
+    private int quantity;
 
-	public void setId(int id) {
-		this.id = id;
-	}
+    public Product() {}
 
-	public String getPname() {
-		return pname;
-	}
+    public Product(String name, String description, double price, int quantity) {
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.quantity = quantity;
+    }
 
-	public void setPname(String pname) {
-		this.pname = pname;
-	}
+    // Getters and Setters
+    public int getId() { return id; }
 
-	public double getPcost() {
-		return pcost;
-	}
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-	public void setPcost(double pcost) {
-		this.pcost = pcost;
-	}
-	
-	
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public double getPrice() { return price; }
+    public void setPrice(double price) { this.price = price; }
+
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
+
+    @Override
+    public String toString() {
+        return "Product [id=" + id + ", name=" + name + ", desc=" + description +
+                ", price=" + price + ", quantity=" + quantity + "]";
+    }
 }
